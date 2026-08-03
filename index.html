@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>تسجيل الحضور</title>
+<meta name="description" content="نظام تسجيل حضور الموظفين عبر تحديد الموقع الجغرافي">
+<meta name="theme-color" content="#B42127">
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- الرأس: الشعار + الساعة الحية -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-logo" id="brandLogo">
+        <img src="logo.png" alt="شعار Radio Talaat">
+      </div>
+      <span class="brand-name">Radio Talaat</span>
+    </div>
+
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="تبديل الوضع الداكن" title="الوضع الداكن">
+      <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </header>
+
+  <main class="card" role="main">
+
+    <div class="clock-block">
+      <div class="clock" id="liveClock">--:--:--</div>
+      <div class="clock-date" id="liveDate">-- / -- / ----</div>
+    </div>
+
+    <h1 class="title">تسجيل الحضور</h1>
+    <p class="subtitle">أدخل اسمك ثم اضغط "إرسال الموقع" لتسجيل حضورك بدقة</p>
+
+    <form id="attendanceForm" novalidate>
+      <label class="field-label" for="employeeName">اسم الموظف</label>
+      <input
+        type="text"
+        id="employeeName"
+        name="employeeName"
+        class="text-input"
+        placeholder="اكتب اسمك الكامل"
+        autocomplete="name"
+        maxlength="80"
+        required
+      >
+      <span class="field-error" id="nameError" role="alert"></span>
+
+      <label class="field-label" for="employeeCode">الكود الوظيفي</label>
+      <input
+        type="text"
+        id="employeeCode"
+        name="employeeCode"
+        class="text-input"
+        placeholder="مثال: EMP-0231"
+        autocomplete="off"
+        maxlength="30"
+        required
+      >
+      <span class="field-error" id="codeError" role="alert"></span>
+
+      <!-- منطقة حالة الموقع -->
+      <div class="location-panel" id="locationPanel" hidden>
+        <div class="location-radar" id="locationRadar">
+          <span class="radar-pulse"></span>
+          <span class="radar-pulse delay"></span>
+          <svg class="pin-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C7.6 2 4 5.6 4 10c0 6 8 12 8 12s8-6 8-12c0-4.4-3.6-8-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+        </div>
+        <div class="location-details" id="locationDetails">
+          <div class="loc-row"><span class="loc-key">الدقة</span><span class="loc-val" id="locAccuracy">—</span></div>
+          <div class="loc-row"><span class="loc-key">الإحداثيات</span><span class="loc-val mono" id="locCoords">—</span></div>
+        </div>
+        <a class="map-preview-link" id="mapPreviewLink" target="_blank" rel="noopener" hidden>
+          <div class="map-preview" id="mapPreview" aria-hidden="true"></div>
+          <span class="map-preview-label">فتح في خرائط جوجل ↗</span>
+        </a>
+        <button type="button" class="btn-refresh-location" id="refreshLocationBtn" hidden>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          تحديث الموقع
+        </button>
+      </div>
+
+      <div class="status-message" id="statusMessage" role="status" aria-live="polite" hidden></div>
+
+      <button type="submit" class="btn-submit" id="submitBtn">
+        <span class="btn-spinner" id="btnSpinner" hidden></span>
+        <span class="btn-label" id="btnLabel">إرسال الموقع</span>
+      </button>
+
+      <div class="last-sent" id="lastSent" hidden>
+        آخر تسجيل: <span id="lastSentTime">—</span>
+      </div>
+    </form>
+
+  </main>
+
+  <footer class="app-footer">
+    <span>نظام حضور آمن ومباشر · بيانات مخزّنة في by hedra.dev 01551407492</span>
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
