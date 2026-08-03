@@ -3,7 +3,7 @@
    ========================================================= */
 
 // ⚠️ ضع هنا رابط Google Apps Script Web App بعد نشره (راجع README.md)
-const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxWJOYDgYCU8NafgL1m737ibDYWd7LSxgDAA0FR52zYyHkiP3T-FBRek-bzJXVnJRTXtA/exec';
+const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwbcAoLr5b6OIUfc9H8t_u4_burvLskAdEY2NZLZLmBZ1ujDnUUlfeGPnfcrpn_URJ6wg/exec';
 
 // أقصى دقة موقع مقبولة بالمتر — أي قيمة أكبر تمنع الإرسال
 const MAX_ACCEPTABLE_ACCURACY = 150;
